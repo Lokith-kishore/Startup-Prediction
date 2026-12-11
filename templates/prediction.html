@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Product Success Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Startup Product Success Analysis</h1>
+            <p>Predict success probability using your inputs</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <a class="nav-tab" href="/">Home</a>
+            <a class="nav-tab" href="/dashboard">Dashboard</a>
+            <a class="nav-tab active" href="/prediction">Prediction</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle" aria-pressed="false">Light</button>
+        </div>
+
+        <section class="prediction-section">
+            <div class="prediction-container">
+                <h2 class="section-title">🔮 Predict Your Project Success</h2>
+                <form id="predictionForm" class="prediction-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="backers">Number of Backers</label>
+                            <input type="number" id="backers" name="backers_count" placeholder="e.g., 150" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal">Funding Goal (INR)</label>
+                            <input type="number" id="goal" name="goal" placeholder="e.g., 500000" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pledged">Current Pledged Amount (INR)</label>
+                            <input type="number" id="pledged" name="usd_pledged" placeholder="e.g., 350000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Project Category</label>
+                            <select id="category" name="category" required>
+                                <option value="">-- Loading Categories --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group checkbox">
+                            <label for="staffPick">
+                                <input type="checkbox" id="staffPick" name="staff_pick">
+                                Staff Pick
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn">Predict Now</button>
+                </form>
+
+                <div id="resultContainer" class="result-container" style="display: none;">
+                    <div id="resultCard" class="result-card">
+                        <h3 class="section-title">📊 Prediction Result</h3>
+                        <div class="result-content">
+                            <div class="probability-gauge">
+                                <canvas id="probabilityChart"></canvas>
+                            </div>
+                            <div class="result-message">
+                                <div id="statusBadge" class="status-badge"></div>
+                                <p id="resultMessage"></p>
+                                <p id="resultRecommendation" class="recommendation-text"></p>
+                                <div class="probability-bars">
+                                    <div class="bar-item">
+                                        <span>Success Probability</span>
+                                        <div class="progress-bar">
+                                            <div id="successBar" class="progress-fill success"></div>
+                                        </div>
+                                        <span id="successPercent">0%</span>
+                                    </div>
+                                    <div class="bar-item">
+                                        <span>Failure Probability</span>
+                                        <div class="progress-bar">
+                                            <div id="failureBar" class="progress-fill failure"></div>
+                                        </div>
+                                        <span id="failurePercent">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="result-details">
+                            <h4>Project Details</h4>
+                            <div class="details-grid">
+                                <div class="detail-item">
+                                    <span class="detail-label">Number of Backers:</span>
+                                    <span class="detail-value" id="detailBackers">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Funding Goal:</span>
+                                    <span class="detail-value" id="detailGoal">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Pledged Amount:</span>
+                                    <span class="detail-value" id="detailPledged">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Funding Ratio:</span>
+                                    <span class="detail-value" id="detailRatio">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Category:</span>
+                                    <span class="detail-value" id="detailCategory">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Startup Product Success Analysis | Built with Flask & Chart.js</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='prediction.js') }}"></script>
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+</body>
+</html>

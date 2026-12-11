@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Product Success Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Startup Product Success Analysis</h1>
+            <p>Dashboard view of key metrics and category-level performance</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <a class="nav-tab" href="/">Home</a>
+            <a class="nav-tab active" href="/dashboard">Dashboard</a>
+            <a class="nav-tab" href="/prediction">Prediction</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle" aria-pressed="false">Light</button>
+        </div>
+
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value" id="successRate">--</div>
+                <div class="metric-label">Success Rate</div>
+                <div class="metric-desc">Projects that reached their goal</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="totalProjects">--</div>
+                <div class="metric-label">Total Projects</div>
+                <div class="metric-desc">Analyzed in this dataset</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="avgSuccessGoal">--</div>
+                <div class="metric-label">Avg Success Goal</div>
+                <div class="metric-desc">Successful project funding target</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="avgFailureGoal">--</div>
+                <div class="metric-label">Avg Failure Goal</div>
+                <div class="metric-desc">Failed project funding target</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="modelAccuracy">--</div>
+                <div class="metric-label">Model Accuracy</div>
+                <div class="metric-desc">Prediction success rate</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="successPledged">--</div>
+                <div class="metric-label">Avg Successful Pledged</div>
+                <div class="metric-desc">Average funding received</div>
+            </div>
+        </section>
+
+        <section class="charts-section">
+            <div class="chart-container">
+                <h3 class="section-title">📈 Success vs Failure: Goal Distribution (INR)</h3>
+                <canvas id="goalChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3 class="section-title">💰 Success vs Failure: Funding Received (INR)</h3>
+                <canvas id="fundingChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3 class="section-title">📊 Top 10 Categories by Success Rate</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3 class="section-title">🎯 Category Average Goals (INR)</h3>
+                <canvas id="categoryGoalChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <h3 class="section-title">🎲 Sample Predictions Distribution</h3>
+                <canvas id="predictionDistributionChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3 class="section-title">📉 Success Probability by Goal Range</h3>
+                <canvas id="successProbabilityChart"></canvas>
+            </div>
+        </section>
+
+        <section class="model-section">
+            <h2 class="section-title">🤖 Predictive Model Performance</h2>
+            <div class="model-info">
+                <div class="model-stat">
+                    <span class="stat-label">Model Accuracy:</span>
+                    <span class="stat-value" id="modelAcc">--</span>
+                </div>
+                <div class="model-stat">
+                    <span class="stat-label">Mean Squared Error:</span>
+                    <span class="stat-value" id="modelMSE">--</span>
+                </div>
+                <div class="model-stat">
+                    <span class="stat-label">Test Sample Size:</span>
+                    <span class="stat-value">671 projects</span>
+                </div>
+            </div>
+            <p class="model-description">
+                Using logistic regression on features including backer count, funding goal, pledged amount, staff pick status,
+                and project category, we built a model to predict success.
+            </p>
+        </section>
+
+        <footer>
+            <p>Startup Product Success Analysis | Built with Flask & Chart.js</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Product Success Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Startup Product Success Analysis</h1>
+            <p>Key findings and data-driven insights for product success</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <a class="nav-tab active" href="/">Home</a>
+            <a class="nav-tab" href="/dashboard">Dashboard</a>
+            <a class="nav-tab" href="/prediction">Prediction</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle" aria-pressed="false">Light</button>
+        </div>
+
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value" id="successRate">--</div>
+                <div class="metric-label">Success Rate</div>
+                <div class="metric-desc">Projects that reached their goal</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="totalProjects">--</div>
+                <div class="metric-label">Total Projects</div>
+                <div class="metric-desc">Analyzed in this dataset</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="modelAccuracy">--</div>
+                <div class="metric-label">Model Accuracy</div>
+                <div class="metric-desc">Prediction success rate</div>
+            </div>
+        </section>
+
+        <section class="analysis-section">
+            <h2 class="section-title">🔍 Key Findings</h2>
+            <div class="findings-grid">
+                <div class="finding-card">
+                    <h3>Goal Size Matters</h3>
+                    <p>Projects with realistic goals are significantly more likely to succeed. High targets correlate strongly with failure.</p>
+                </div>
+
+                <div class="finding-card">
+                    <h3>Backer Engagement</h3>
+                    <p>Backer count is one of the strongest predictors of success. Engagement drives momentum and visibility.</p>
+                </div>
+
+                <div class="finding-card">
+                    <h3>Category Effects</h3>
+                    <p>Success rate varies by category. Use category benchmarks to set expectations and plan go-to-market strategy.</p>
+                </div>
+
+                <div class="finding-card">
+                    <h3>Model Insights</h3>
+                    <p>The current model uses goal, pledged, backers, staff pick, and category to estimate success probability.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="charts-section home-charts">
+            <div class="chart-container">
+                <h3 class="section-title">📊 Top Categories by Success Rate</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </section>
+
+        <footer>
+            <p>Startup Product Success Analysis | Built with Flask & Chart.js</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='home.js') }}"></script>
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+</body>
+</html>

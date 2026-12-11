@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kickstarter Success Analysis Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Kickstarter Success Analysis Dashboard</h1>
+            <p>Predict Your Project's Success with Data-Driven Insights</p>
+        </header>
+
+        <!-- Prediction Form Section -->
+        <section class="prediction-section">
+            <div class="prediction-container">
+                <h2>🔮 Predict Your Project Success</h2>
+                <form id="predictionForm" class="prediction-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="backers">Number of Backers</label>
+                            <input type="number" id="backers" name="backers_count" placeholder="e.g., 150" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal">Funding Goal (INR)</label>
+                            <input type="number" id="goal" name="goal" placeholder="e.g., 500000" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pledged">Current Pledged Amount (INR)</label>
+                            <input type="number" id="pledged" name="usd_pledged" placeholder="e.g., 350000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Project Category</label>
+                            <select id="category" name="category" required>
+                                <option value="">-- Loading Categories --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group checkbox">
+                            <label for="staffPick">
+                                <input type="checkbox" id="staffPick" name="staff_pick">
+                                Staff Pick ⭐
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn">Predict Now 🎯</button>
+                </form>
+
+                <!-- Prediction Result -->
+                <div id="resultContainer" class="result-container" style="display: none;">
+                    <div id="resultCard" class="result-card">
+                        <h3>📊 Prediction Result</h3>
+                        <div class="result-content">
+                            <div class="probability-gauge">
+                                <canvas id="probabilityChart"></canvas>
+                            </div>
+                            <div class="result-message">
+                                <div id="statusBadge" class="status-badge"></div>
+                                <p id="resultMessage"></p>
+                                <p id="resultRecommendation" class="recommendation-text"></p>
+                                <div class="probability-bars">
+                                    <div class="bar-item">
+                                        <span>Success Probability</span>
+                                        <div class="progress-bar">
+                                            <div id="successBar" class="progress-fill success"></div>
+                                        </div>
+                                        <span id="successPercent">0%</span>
+                                    </div>
+                                    <div class="bar-item">
+                                        <span>Failure Probability</span>
+                                        <div class="progress-bar">
+                                            <div id="failureBar" class="progress-fill failure"></div>
+                                        </div>
+                                        <span id="failurePercent">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="result-details">
+                            <h4>Project Details</h4>
+                            <div class="details-grid">
+                                <div class="detail-item">
+                                    <span class="detail-label">Number of Backers:</span>
+                                    <span class="detail-value" id="detailBackers">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Funding Goal:</span>
+                                    <span class="detail-value" id="detailGoal">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Pledged Amount:</span>
+                                    <span class="detail-value" id="detailPledged">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Funding Ratio:</span>
+                                    <span class="detail-value" id="detailRatio">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Category:</span>
+                                    <span class="detail-value" id="detailCategory">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value" id="successRate">61.15%</div>
+                <div class="metric-label">Success Rate</div>
+                <div class="metric-desc">Projects that reached their goal</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="totalProjects">3,346</div>
+                <div class="metric-label">Total Projects</div>
+                <div class="metric-desc">Analyzed in this dataset</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="avgSuccessGoal">₹7.08L</div>
+                <div class="metric-label">Avg Success Goal</div>
+                <div class="metric-desc">Successful project funding target</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="avgFailureGoal">₹1.10Cr</div>
+                <div class="metric-label">Avg Failure Goal</div>
+                <div class="metric-desc">Failed project funding target</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="modelAccuracy">88.67%</div>
+                <div class="metric-label">Model Accuracy</div>
+                <div class="metric-desc">Prediction success rate</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-value" id="successPledged">₹18.81L</div>
+                <div class="metric-label">Avg Successful Pledged</div>
+                <div class="metric-desc">Average funding received</div>
+            </div>
+        </section>
+
+        <section class="analysis-section">
+            <h2>Key Findings</h2>
+            <div class="findings-grid">
+                <div class="finding-card">
+                    <h3>💡 Goal Size Matters</h3>
+                    <p>Failed projects have goals that are <strong>15x higher</strong> than successful ones. Setting realistic funding goals is crucial for success.</p>
+                </div>
+
+                <div class="finding-card">
+                    <h3>📊 Funding Reality</h3>
+                    <p>Successful projects are funded at <strong>36x the rate</strong> of failed projects. Success averages ₹18.81L vs failure ~₹51,550.</p>
+                </div>
+
+                <div class="finding-card">
+                    <h3>🤖 Predictive Power</h3>
+                    <p>Our logistic regression model achieves <strong>88.67% accuracy</strong> predicting project success based on key features.</p>
+                </div>
+
+                <div class="finding-card">
+                    <h3>📈 Backer Influence</h3>
+                    <p>The number of backers is one of the strongest predictors of success. More engagement leads to higher success rates.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="charts-section">
+            <div class="chart-container">
+                <h3>Success vs Failure: Goal Distribution (INR)</h3>
+                <canvas id="goalChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Success vs Failure: Funding Received (INR)</h3>
+                <canvas id="fundingChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Top 10 Categories by Success Rate</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Category Average Goals (INR)</h3>
+                <canvas id="categoryGoalChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <h3>Sample Predictions Distribution</h3>
+                <canvas id="predictionDistributionChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Success Probability by Goal Range</h3>
+                <canvas id="successProbabilityChart"></canvas>
+            </div>
+        </section>
+
+        <section class="model-section">
+            <h2>Predictive Model Performance</h2>
+            <div class="model-info">
+                <div class="model-stat">
+                    <span class="stat-label">Model Accuracy:</span>
+                    <span class="stat-value" id="modelAcc">88.67%</span>
+                </div>
+                <div class="model-stat">
+                    <span class="stat-label">Mean Squared Error:</span>
+                    <span class="stat-value" id="modelMSE">0.113</span>
+                </div>
+                <div class="model-stat">
+                    <span class="stat-label">Test Sample Size:</span>
+                    <span class="stat-value">671 projects</span>
+                </div>
+            </div>
+            <p class="model-description">
+                Using logistic regression on features including backer count, funding goal, pledged amount, staff pick status, 
+                and project category, we built a model that successfully predicts project success 88.67% of the time.
+            </p>
+        </section>
+
+        <footer>
+            <p>Kickstarter Success Analysis Dashboard | Built with Flask & Chart.js | Data from 3,346 projects</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
